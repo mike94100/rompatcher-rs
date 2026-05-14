@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img">
+  <title>RomPatcherRS</title>
+  <desc>Icon for RomPatcherRS</desc>
+  <defs>
+    <pattern id="hatch-a" patternUnits="userSpaceOnUse" width="12" height="12" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="currentColor" stroke-width="2.2" stroke-opacity="0.18"/>
+    </pattern>
+    <pattern id="hatch-b" patternUnits="userSpaceOnUse" width="12" height="12" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="currentColor" stroke-width="2.2" stroke-opacity="0.18"/>
+    </pattern>
+    <clipPath id="cv">
+      <rect x="181" y="56" width="150" height="400" rx="28"/>
+    </clipPath>
+    <clipPath id="ch">
+      <rect x="56" y="181" width="400" height="150" rx="28"/>
+    </clipPath>
+    <clipPath id="cpad">
+      <rect x="202" y="202" width="108" height="108" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <!-- Vertical bar -->
+  <rect fill="currentColor" x="181" y="56" width="150" height="400" rx="28"/>
+  <rect fill="url(#hatch-a)" x="181" y="56" width="150" height="400" rx="28" clip-path="url(#cv)"/>
+  <rect fill="url(#hatch-b)" x="181" y="56" width="150" height="400" rx="28" clip-path="url(#cv)"/>
+
+  <!-- Horizontal bar -->
+  <rect fill="currentColor" x="56" y="181" width="400" height="150" rx="28"/>
+  <rect fill="url(#hatch-a)" x="56" y="181" width="400" height="150" rx="28" clip-path="url(#ch)"/>
+  <rect fill="url(#hatch-b)" x="56" y="181" width="400" height="150" rx="28" clip-path="url(#ch)"/>
+
+  <!-- Center pad (lighter) -->
+  <rect fill="currentColor" fill-opacity="0.25" x="202" y="202" width="108" height="108" rx="10"/>
+  <rect fill="url(#hatch-a)" opacity="0.6" x="202" y="202" width="108" height="108" rx="10" clip-path="url(#cpad)"/>
+  <rect fill="url(#hatch-b)" opacity="0.6" x="202" y="202" width="108" height="108" rx="10" clip-path="url(#cpad)"/>
+
+  <!-- Tab shading caps -->
+  <rect fill="black" fill-opacity="0.12" x="181" y="56"  width="150" height="22" rx="14"/>
+  <rect fill="black" fill-opacity="0.12" x="181" y="434" width="150" height="22" rx="14"/>
+  <rect fill="black" fill-opacity="0.12" x="56"  y="181" width="22" height="150" rx="14"/>
+  <rect fill="black" fill-opacity="0.12" x="434" y="181" width="22" height="150" rx="14"/>
+
+  <!-- Stitch lines -->
+  <line x1="205" y1="78"  x2="307" y2="78"  stroke="currentColor" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <line x1="205" y1="434" x2="307" y2="434" stroke="currentColor" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <line x1="78"  y1="205" x2="78"  y2="307" stroke="currentColor" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <line x1="434" y1="205" x2="434" y2="307" stroke="currentColor" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+
+  <!-- Borders -->
+  <rect fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="4" x="181" y="56"  width="150" height="400" rx="28"/>
+  <rect fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="4" x="56"  y="181" width="400" height="150" rx="28"/>
+  <rect fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="2.5" x="202" y="202" width="108" height="108" rx="10"/>
+</svg>

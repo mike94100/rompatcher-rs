@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rompatcher-rs</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="cba6f7">
+<link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+
+<h1>RomPatcherRS Web</h1>
+
+<!-- Patch upload card -->
+<div class="card">
+  <div class="section-title">Patch File</div>
+  <div class="form-group">
+    <div style="display:flex;align-items:center;gap:8px">
+      <input type="file" id="patchFile" accept=".ips,.ups,.bps,.xdelta,.vcdiff,.zip" style="flex:1">
+      <span id="patchIndicator" style="width:18px;text-align:center;font-size:1rem"></span>
+    </div>
+    <div id="archivePickerGroup" style="display:none;margin-top:12px">
+      <label for="archivePicker">Select file inside archive</label>
+      <select id="archivePicker" style="width:100%;padding:8px;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border);border-radius:4px">
+      </select>
+    </div>
+    <div class="status" id="lookupStatus"></div>
+  </div>
+</div>
+
+<!-- Base ROM card -->
+<div class="card" id="romInfoCard" style="display:none">
+  <div class="section-title">Base ROM</div>
+  <div class="form-group" id="romPickerGroup" style="display:none;margin-bottom:16px">
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <input type="text" id="romSearch" placeholder="Search by hash..." style="flex:1;padding:8px;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border);border-radius:4px">
+      <button id="searchModeBtn" style="padding:4px 12px;background:var(--bg-input);color:var(--accent);border:1px solid var(--border);border-radius:4px;font-size:.8rem;cursor:pointer">By Hash</button>
+    </div>
+    <select id="romPicker" style="width:100%;padding:8px;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border);border-radius:4px">
+      <option value="">-- Choose a ROM from your library --</option>
+    </select>
+  </div>
+  <div id="romInfo" style="margin-top:8px"></div>
+</div>
+
+<!-- Output card -->
+<div class="card" id="outputCard" style="display:none">
+  <div class="section-title">Output</div>
+
+  <!-- Output name -->
+  <div class="form-group">
+    <label for="outputName">Output name</label>
+    <div class="input-row">
+      <input type="text" id="outputName" placeholder="patched_rom" style="width:100%">
+    </div>
+  </div>
+  <div id="outputInfo" style="margin-top:12px"></div>
+
+  <!-- Toggles -->
+  <div class="toggle-row">
+    <label class="checkbox-label"><input type="checkbox" id="saveOnServer">Save on Server</label>
+    <label class="checkbox-label"><input type="checkbox" id="downloadBtn">Download</label>
+    <label class="checkbox-label"><input type="checkbox" id="zipOutput">Compress (ZIP)</label>
+  </div>
+
+  <!-- Action button -->
+  <div>
+    <button class="btn-primary" id="actionBtn" disabled>Patch & Download ROM</button>
+    <span class="spinner" id="patchSpinner"></span>
+  </div>
+  <div class="status" id="patchStatus"></div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(err => {
+        console.warn('ServiceWorker registration failed: ', err);
+      });
+    });
+  }
+</script>
+</body>
+</html>

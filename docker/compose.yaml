@@ -1,0 +1,16 @@
+services:
+  rompatcher:
+    image: rompatcher-rs
+    container_name: RomPatcher
+    user: 1000:1000
+    ports:
+      - 3000:3000
+    environment:
+      - OUTPUT_SAVEONSERVER=${OUTPUT_SAVEONSERVER:-true}
+      - OUTPUT_DOWNLOADLOCAL=${OUTPUT_DOWNLOADLOCAL:-true}
+      - OUTPUT_COMPRESS=${OUTPUT_COMPRESS:-zip}
+      - PORT=${PORT:-3000}
+    volumes:
+      - ../roms:/roms
+      - ../data:/data
+      - ../db:/db

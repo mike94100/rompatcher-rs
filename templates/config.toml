@@ -1,0 +1,17 @@
+# RomPatcherRS config.toml
+roms_path = "./roms"
+data_path = "./data"
+db_path = "./db"
+
+[web]
+port = 3000
+
+[output]
+saveonserver = false
+downloadlocal = true
+compress = "zip"
+
+# Defaults for patches
+#[patch.PatchName]
+#file = "PatchName*.ext"
+#hash = "CRC32/MD5/SHA-1"

@@ -1,0 +1,19 @@
+{
+  "name": "RomPatcherRS",
+  "short_name": "rprs",
+  "description": "Self-hosted ROM patching tool",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1e1e2e",
+  "theme_color": "#cba6f7",
+  "categories": ["utilities", "games"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
